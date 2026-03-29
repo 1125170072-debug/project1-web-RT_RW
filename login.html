@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login RT 003</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #a7bea8, #2E7D32);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+    }
+
+    .login-box h1 {
+      margin-bottom: 10px;
+      color: #2E7D32;
+    }
+
+    .login-box p {
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: #4CAF50;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      border: none;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #45a049;
+    }
+
+    .extra-links {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .extra-links a {
+      color: #4CAF50;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    .mass {
+      color: red;
+    }
+
+    @media (max-width: 480px) {
+      .login-box {
+        padding: 25px 20px;
+      }
+
+      .login-box h1 {
+        font-size: 28px;
+      }
+
+      .extra-links {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>Login RT 003</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p class="mass" style="color: red;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <p>Silakan masuk untuk melanjutkan</p>
+    <form method="post">
+      <div class="form-group">
+        <label for="username">No HP</label>
+        <input type="text" id="phone" name="phone" placeholder="Masukkan No HP" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+      </div>
+      <button type="submit" class="btn">Login</button>
+      <div class="extra-links">
+        <a href="https://wa.me/6285942139246?text=Halo%20admin%20RT%20008,%20saya%20lupa%20password" target="_blank">
+          Lupa Password?
+        </a> | 
+        <a href="{{ url_for('register') }}">Buat Akun Baru</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
